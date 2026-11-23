@@ -1,0 +1,13 @@
+{
+  "name": "person-counting-research",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {"node": ">=20"},
+  "scripts": {
+    "build": "node scripts/verify_static.cjs",
+    "test": "node --test tests/detector.test.mjs tests/self-report.test.mjs",
+    "test:browser": "node tests/browser.cjs"
+  },
+  "devDependencies": {"playwright": "1.62.1"}
+}

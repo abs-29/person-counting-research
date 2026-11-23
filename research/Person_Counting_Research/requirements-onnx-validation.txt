@@ -1,0 +1,2 @@
+# Install alongside requirements-training.txt for native deployment checks.
+onnxruntime==1.20.1

@@ -1,0 +1,23 @@
+{
+  "observed_at_utc": "2026-11-19T10:11:21.677077+00:00",
+  "seed": 42,
+  "primary_task": "count_visible_human_instances",
+  "minimum_unique_eligible_training_images": 8000,
+  "actual_splits_created": true,
+  "actual_split_counts": {
+    "train": 21184,
+    "validation": 2383,
+    "test": 2382
+  },
+  "training_status": "COMPLETED_CPU_PILOT",
+  "training_run": "cpu_pilot_320_restart",
+  "validation_status": "COMPLETED",
+  "test_status": "COMPLETED",
+  "checkpoint_status": "CREATED_AND_RELOADED",
+  "inference_app_status": "PASS_FINE_TUNED_APP_HTTP_AND_BROWSER",
+  "gpu_experiments_status": "NOT_RUN_NO_CONNECTED_CUDA_RUNTIME",
+  "vlm_comparison_status": "NOT_RUN_NO_CONNECTED_CUDA_RUNTIME",
+  "private_images_uploaded": false,
+  "dataset_copied_to_google_drive": false,
+  "note": "Status reflects persisted artifacts, not a live process-health probe."
+}

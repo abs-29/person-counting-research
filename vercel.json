@@ -1,0 +1,12 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "",
+  "buildCommand": "node scripts/verify_static.cjs",
+  "outputDirectory": "public",
+  "cleanUrls": true,
+  "headers": [
+    {"source": "/models/(.*)", "headers": [{"key": "Cache-Control", "value": "public, max-age=3600"}]},
+    {"source": "/vendor/(.*)", "headers": [{"key": "Cache-Control", "value": "public, max-age=86400"}]}
+  ]
+}

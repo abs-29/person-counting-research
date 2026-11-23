@@ -1,0 +1,411 @@
+{
+  "status": "COMPLETED",
+  "scope": "Fixed 32-image stratified difficult validation diagnostic; not a representative full test or gender benchmark",
+  "cohort_selection": "first 8 in each pre-existing 32-image pilot group, not selected by new prediction success",
+  "photo_post_requests": 0,
+  "page_errors": [],
+  "models": [
+    {
+      "mode": "single_scale",
+      "images": 32,
+      "exact_match_accuracy": 0.40625,
+      "mae": 1.0625,
+      "rmse": 1.9364916731037085,
+      "results": [
+        {
+          "coco_id": 161008,
+          "cohort": "zero",
+          "ground_truth": 0,
+          "predicted_count": 0
+        },
+        {
+          "coco_id": 419201,
+          "cohort": "zero",
+          "ground_truth": 0,
+          "predicted_count": 0
+        },
+        {
+          "coco_id": 544052,
+          "cohort": "zero",
+          "ground_truth": 0,
+          "predicted_count": 1
+        },
+        {
+          "coco_id": 100489,
+          "cohort": "zero",
+          "ground_truth": 0,
+          "predicted_count": 0
+        },
+        {
+          "coco_id": 501243,
+          "cohort": "zero",
+          "ground_truth": 0,
+          "predicted_count": 0
+        },
+        {
+          "coco_id": 427055,
+          "cohort": "zero",
+          "ground_truth": 0,
+          "predicted_count": 0
+        },
+        {
+          "coco_id": 1503,
+          "cohort": "zero",
+          "ground_truth": 0,
+          "predicted_count": 0
+        },
+        {
+          "coco_id": 502229,
+          "cohort": "zero",
+          "ground_truth": 0,
+          "predicted_count": 0
+        },
+        {
+          "coco_id": 289938,
+          "cohort": "small",
+          "ground_truth": 5,
+          "predicted_count": 3
+        },
+        {
+          "coco_id": 264535,
+          "cohort": "small",
+          "ground_truth": 3,
+          "predicted_count": 4
+        },
+        {
+          "coco_id": 500423,
+          "cohort": "small",
+          "ground_truth": 1,
+          "predicted_count": 0
+        },
+        {
+          "coco_id": 314251,
+          "cohort": "small",
+          "ground_truth": 12,
+          "predicted_count": 14
+        },
+        {
+          "coco_id": 567197,
+          "cohort": "small",
+          "ground_truth": 2,
+          "predicted_count": 0
+        },
+        {
+          "coco_id": 187144,
+          "cohort": "small",
+          "ground_truth": 9,
+          "predicted_count": 9
+        },
+        {
+          "coco_id": 454798,
+          "cohort": "small",
+          "ground_truth": 3,
+          "predicted_count": 1
+        },
+        {
+          "coco_id": 196442,
+          "cohort": "small",
+          "ground_truth": 4,
+          "predicted_count": 6
+        },
+        {
+          "coco_id": 436617,
+          "cohort": "crowded",
+          "ground_truth": 13,
+          "predicted_count": 13
+        },
+        {
+          "coco_id": 464089,
+          "cohort": "crowded",
+          "ground_truth": 10,
+          "predicted_count": 8
+        },
+        {
+          "coco_id": 199771,
+          "cohort": "crowded",
+          "ground_truth": 10,
+          "predicted_count": 9
+        },
+        {
+          "coco_id": 275749,
+          "cohort": "crowded",
+          "ground_truth": 6,
+          "predicted_count": 5
+        },
+        {
+          "coco_id": 295713,
+          "cohort": "crowded",
+          "ground_truth": 7,
+          "predicted_count": 8
+        },
+        {
+          "coco_id": 160772,
+          "cohort": "crowded",
+          "ground_truth": 10,
+          "predicted_count": 1
+        },
+        {
+          "coco_id": 150265,
+          "cohort": "crowded",
+          "ground_truth": 6,
+          "predicted_count": 5
+        },
+        {
+          "coco_id": 470952,
+          "cohort": "crowded",
+          "ground_truth": 8,
+          "predicted_count": 7
+        },
+        {
+          "coco_id": 216277,
+          "cohort": "other_positive",
+          "ground_truth": 1,
+          "predicted_count": 1
+        },
+        {
+          "coco_id": 203294,
+          "cohort": "other_positive",
+          "ground_truth": 3,
+          "predicted_count": 3
+        },
+        {
+          "coco_id": 186624,
+          "cohort": "other_positive",
+          "ground_truth": 1,
+          "predicted_count": 1
+        },
+        {
+          "coco_id": 226903,
+          "cohort": "other_positive",
+          "ground_truth": 1,
+          "predicted_count": 0
+        },
+        {
+          "coco_id": 150638,
+          "cohort": "other_positive",
+          "ground_truth": 4,
+          "predicted_count": 3
+        },
+        {
+          "coco_id": 134856,
+          "cohort": "other_positive",
+          "ground_truth": 3,
+          "predicted_count": 1
+        },
+        {
+          "coco_id": 206579,
+          "cohort": "other_positive",
+          "ground_truth": 3,
+          "predicted_count": 2
+        },
+        {
+          "coco_id": 74860,
+          "cohort": "other_positive",
+          "ground_truth": 1,
+          "predicted_count": 1
+        }
+      ]
+    },
+    {
+      "mode": "multiscale_detail",
+      "images": 32,
+      "exact_match_accuracy": 0.375,
+      "mae": 1,
+      "rmse": 2,
+      "results": [
+        {
+          "coco_id": 161008,
+          "cohort": "zero",
+          "ground_truth": 0,
+          "predicted_count": 0
+        },
+        {
+          "coco_id": 419201,
+          "cohort": "zero",
+          "ground_truth": 0,
+          "predicted_count": 0
+        },
+        {
+          "coco_id": 544052,
+          "cohort": "zero",
+          "ground_truth": 0,
+          "predicted_count": 1
+        },
+        {
+          "coco_id": 100489,
+          "cohort": "zero",
+          "ground_truth": 0,
+          "predicted_count": 0
+        },
+        {
+          "coco_id": 501243,
+          "cohort": "zero",
+          "ground_truth": 0,
+          "predicted_count": 0
+        },
+        {
+          "coco_id": 427055,
+          "cohort": "zero",
+          "ground_truth": 0,
+          "predicted_count": 0
+        },
+        {
+          "coco_id": 1503,
+          "cohort": "zero",
+          "ground_truth": 0,
+          "predicted_count": 0
+        },
+        {
+          "coco_id": 502229,
+          "cohort": "zero",
+          "ground_truth": 0,
+          "predicted_count": 0
+        },
+        {
+          "coco_id": 289938,
+          "cohort": "small",
+          "ground_truth": 5,
+          "predicted_count": 4
+        },
+        {
+          "coco_id": 264535,
+          "cohort": "small",
+          "ground_truth": 3,
+          "predicted_count": 4
+        },
+        {
+          "coco_id": 500423,
+          "cohort": "small",
+          "ground_truth": 1,
+          "predicted_count": 0
+        },
+        {
+          "coco_id": 314251,
+          "cohort": "small",
+          "ground_truth": 12,
+          "predicted_count": 14
+        },
+        {
+          "coco_id": 567197,
+          "cohort": "small",
+          "ground_truth": 2,
+          "predicted_count": 0
+        },
+        {
+          "coco_id": 187144,
+          "cohort": "small",
+          "ground_truth": 9,
+          "predicted_count": 8
+        },
+        {
+          "coco_id": 454798,
+          "cohort": "small",
+          "ground_truth": 3,
+          "predicted_count": 2
+        },
+        {
+          "coco_id": 196442,
+          "cohort": "small",
+          "ground_truth": 4,
+          "predicted_count": 5
+        },
+        {
+          "coco_id": 436617,
+          "cohort": "crowded",
+          "ground_truth": 13,
+          "predicted_count": 12
+        },
+        {
+          "coco_id": 464089,
+          "cohort": "crowded",
+          "ground_truth": 10,
+          "predicted_count": 8
+        },
+        {
+          "coco_id": 199771,
+          "cohort": "crowded",
+          "ground_truth": 10,
+          "predicted_count": 9
+        },
+        {
+          "coco_id": 275749,
+          "cohort": "crowded",
+          "ground_truth": 6,
+          "predicted_count": 5
+        },
+        {
+          "coco_id": 295713,
+          "cohort": "crowded",
+          "ground_truth": 7,
+          "predicted_count": 8
+        },
+        {
+          "coco_id": 160772,
+          "cohort": "crowded",
+          "ground_truth": 10,
+          "predicted_count": 0
+        },
+        {
+          "coco_id": 150265,
+          "cohort": "crowded",
+          "ground_truth": 6,
+          "predicted_count": 5
+        },
+        {
+          "coco_id": 470952,
+          "cohort": "crowded",
+          "ground_truth": 8,
+          "predicted_count": 7
+        },
+        {
+          "coco_id": 216277,
+          "cohort": "other_positive",
+          "ground_truth": 1,
+          "predicted_count": 1
+        },
+        {
+          "coco_id": 203294,
+          "cohort": "other_positive",
+          "ground_truth": 3,
+          "predicted_count": 3
+        },
+        {
+          "coco_id": 186624,
+          "cohort": "other_positive",
+          "ground_truth": 1,
+          "predicted_count": 1
+        },
+        {
+          "coco_id": 226903,
+          "cohort": "other_positive",
+          "ground_truth": 1,
+          "predicted_count": 0
+        },
+        {
+          "coco_id": 150638,
+          "cohort": "other_positive",
+          "ground_truth": 4,
+          "predicted_count": 3
+        },
+        {
+          "coco_id": 134856,
+          "cohort": "other_positive",
+          "ground_truth": 3,
+          "predicted_count": 3
+        },
+        {
+          "coco_id": 206579,
+          "cohort": "other_positive",
+          "ground_truth": 3,
+          "predicted_count": 2
+        },
+        {
+          "coco_id": 74860,
+          "cohort": "other_positive",
+          "ground_truth": 1,
+          "predicted_count": 1
+        }
+      ]
+    }
+  ]
+}

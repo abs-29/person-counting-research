@@ -1,0 +1,6 @@
+{
+  "status": "PASS",
+  "images": 2383,
+  "merge_count_matches_python_for_all_images": true,
+  "scope": "Cross-language merge parity on saved real validation detections, not a browser accuracy benchmark"
+}

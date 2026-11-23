@@ -1,0 +1,17 @@
+.venv/
+node_modules/
+tools/
+tmp/
+.vercel/
+.env
+.env.*
+!.env.example
+__pycache__/
+*.pyc
+data_yolo/
+dataset/
+*.zip
+research/**/results/
+research/**/data_yolo/
+research/**/model/
+*.log

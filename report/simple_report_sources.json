@@ -1,0 +1,54 @@
+{
+  "hash_note": "sha256 hashes the actual local input bytes; lf_normalized_sha256 also permits comparison with GitHub text copies.",
+  "sources": [
+    {
+      "path": "configs/deployment_selection_v3.json",
+      "sha256": "a5e5a254f199d396eafda6cddc7dc3dd60d4a0768866fb7dd8ce39b1ee5d377c",
+      "lf_normalized_sha256": "96029e6a764ccc393ddfe199d9f71cd6a3326049bf8cad2a9d7f4640c2be2f83"
+    },
+    {
+      "path": "results/dataset/split_targets_v2.json",
+      "sha256": "2cdc640d041aba2249305e7d912e9adf8bebf54bfe25bdbe265afb086026a62b",
+      "lf_normalized_sha256": "1f3cd4a98d2c4f1fe19e472b6b8c7b20de65325e604cfe26d3e6e0b095231aac"
+    },
+    {
+      "path": "results/experiments/final_test_pretrained_person_validation/metrics.json",
+      "sha256": "008c82f3988ca89877ef4d48808e4d72ccdcbc5e6a7e2c851752b11d0e815668",
+      "lf_normalized_sha256": "5d596d9fd66673616515d19846cc72c8a2bddbfc5d16c2bfbf1c870433371c43"
+    },
+    {
+      "path": "results/experiments/final_test_cpu_pilot_validation/metrics.json",
+      "sha256": "43f2d7d0676c1945934c35d7c218708b8e34aec1d5de3c5d30744633ed7c0209",
+      "lf_normalized_sha256": "1c1b31f739a99f5c3e5a0f8f1d798a0163cd10bebf7276622ec11ef6f3d81de2"
+    },
+    {
+      "path": "results/detail_comparison_v3.json",
+      "sha256": "4065e27e090a4bf1796b5a2189c90163ae5dcf1d37b14efc011f3ceca4f73038",
+      "lf_normalized_sha256": "5b3c74b5dc2d287bcdd586bc1dbbe0cfb1150f6d1cb2aec299c9d54c221c9aea"
+    },
+    {
+      "path": "results/experiments/detail_crop_pilot_v3/metrics.json",
+      "sha256": "073df18b2905eb6001606a8f77ee6ba6fe6a0d3f690379e0536b1f903cf6fa82",
+      "lf_normalized_sha256": "d99d00260fbd624562e561f6a6aee409cf68f9015843be0bd8c0bb2a1c72df4d"
+    },
+    {
+      "path": "results/multiscale_comparison_v3.json",
+      "sha256": "aeb888840b87a1534f3044c9e4cac0e32e0ac9b34187a775ec0ea45ca17d90e4",
+      "lf_normalized_sha256": "7406143ab930e4622785077c948219059da617f37fd9e147c88cd02f8d67590b"
+    },
+    {
+      "path": "results/deployment_onnx_comparison_v3.json",
+      "sha256": "277ca1b5390b527c8eb27a2312294f5cc7af38f74c226b2e5daccd99d64e7dcb",
+      "lf_normalized_sha256": "fd65536e96f7cf501ad5663acd084f21d9c38e78c01ec970971b7531bb4910fc"
+    },
+    {
+      "path": "results/browser_detail_v3.json",
+      "sha256": "6803c164b3f70ac5621a48b3a801c6159407708722456e009b17d02c66962609",
+      "lf_normalized_sha256": "6803c164b3f70ac5621a48b3a801c6159407708722456e009b17d02c66962609"
+    }
+  ],
+  "new_training_claimed": false,
+  "requested_4000_test_claimed": false,
+  "full_browser_accuracy_claimed": false,
+  "browser_32_diagnostic_reported": true
+}

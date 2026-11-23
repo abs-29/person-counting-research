@@ -1,0 +1,18 @@
+{
+  "status": "COMPLETED",
+  "operation": "fusion_evaluation_from_saved_actual_validation_predictions",
+  "split": "validation",
+  "images": 2383,
+  "manifest_sha256": "3384464358765d52d33b71663f5c96fff54f1e6fd98937d41bbd8f043b45db83",
+  "weights_sha256": "85a76fe86dd8afe384648546b56a7a78580c7cb7b404fc595f97969322d502d5",
+  "training_performed": false,
+  "test_used": false,
+  "source_runs": [
+    "pretrained_s_validation_v2",
+    "yolo11s_1024_validation_v3"
+  ],
+  "source_prediction_sha256": {
+    "pretrained_s_validation_v2": "a74c4ec17f20fe45602d45e2de78e0b812b74218ab1ca9bc3980dee69feb68d5",
+    "yolo11s_1024_validation_v3": "4c8384f80e00fca8b7f5c5b5be971501957a39ece0abd49e83e1983f5f540328"
+  }
+}

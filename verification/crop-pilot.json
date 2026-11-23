@@ -1,0 +1,81 @@
+{
+  "status": "COMPLETED",
+  "scope": "128-image stratified validation pilot",
+  "images": 128,
+  "fixed_confidence": 0.25,
+  "model_sha256": "85a76fe86dd8afe384648546b56a7a78580c7cb7b404fc595f97969322d502d5",
+  "source_manifest_sha256": "3384464358765d52d33b71663f5c96fff54f1e6fd98937d41bbd8f043b45db83",
+  "crop_fraction": 0.6,
+  "cross_crop_nms_iou": 0.5,
+  "test_used": false,
+  "training_performed": false,
+  "wall_seconds": 232.72306440002285,
+  "metrics": {
+    "full_640_count": {
+      "all": {
+        "images": 128,
+        "mae": 0.9921875,
+        "exact_match_accuracy": 0.46875,
+        "rmse": 1.729794062887256
+      },
+      "zero": {
+        "images": 32,
+        "mae": 0.09375,
+        "exact_match_accuracy": 0.90625,
+        "rmse": 0.30618621784789724
+      },
+      "small": {
+        "images": 32,
+        "mae": 1.53125,
+        "exact_match_accuracy": 0.1875,
+        "rmse": 2.069118169655856
+      },
+      "crowded": {
+        "images": 32,
+        "mae": 1.96875,
+        "exact_match_accuracy": 0.09375,
+        "rmse": 2.6634094690828145
+      },
+      "other_positive": {
+        "images": 32,
+        "mae": 0.375,
+        "exact_match_accuracy": 0.6875,
+        "rmse": 0.7071067811865476
+      }
+    },
+    "full_plus_crops_count": {
+      "all": {
+        "images": 128,
+        "mae": 0.9140625,
+        "exact_match_accuracy": 0.453125,
+        "rmse": 1.4496766880929002
+      },
+      "zero": {
+        "images": 32,
+        "mae": 0.15625,
+        "exact_match_accuracy": 0.84375,
+        "rmse": 0.39528470752104744
+      },
+      "small": {
+        "images": 32,
+        "mae": 1.3125,
+        "exact_match_accuracy": 0.1875,
+        "rmse": 1.6770509831248424
+      },
+      "crowded": {
+        "images": 32,
+        "mae": 1.71875,
+        "exact_match_accuracy": 0.125,
+        "rmse": 2.1578345627040085
+      },
+      "other_positive": {
+        "images": 32,
+        "mae": 0.46875,
+        "exact_match_accuracy": 0.65625,
+        "rmse": 0.8838834764831844
+      }
+    }
+  },
+  "full_validation_evaluated": false,
+  "deployment_approved_from_this_pilot": false
+}

@@ -1,0 +1,9 @@
+{
+  "checked_at_utc": "2026-11-22T19:47:42.585616+00:00",
+  "torch": "2.9.0+cpu",
+  "cuda_available": false,
+  "cuda_device_count": 0,
+  "cuda_vram_bytes": null,
+  "current_validation_device": "CPU",
+  "new_weight_training_this_update": false
+}

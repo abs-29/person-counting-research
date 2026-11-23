@@ -1,0 +1,6 @@
+# GPU-only optional comparison. Not executed on the local CPU PC.
+# Install a CUDA-compatible PyTorch build before these packages.
+transformers==4.51.3
+accelerate==1.6.0
+bitsandbytes==0.45.5
+sentencepiece==0.2.0

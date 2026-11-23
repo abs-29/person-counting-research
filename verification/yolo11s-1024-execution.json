@@ -1,0 +1,29 @@
+{
+  "status": "COMPLETED",
+  "operation": "pretrained_or_checkpoint_validation",
+  "split": "validation",
+  "images": 2383,
+  "weights": "C:\\Users\\abubo\\Downloads\\CC Dataset\\Person_Counting_Research\\model\\yolo11s.pt",
+  "weights_sha256": "85a76fe86dd8afe384648546b56a7a78580c7cb7b404fc595f97969322d502d5",
+  "manifest_sha256": "3384464358765d52d33b71663f5c96fff54f1e6fd98937d41bbd8f043b45db83",
+  "count_confidence": 0.25,
+  "nms_iou": 0.7,
+  "imgsz": 1024,
+  "batch": 2,
+  "environment": {
+    "python": "3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "torch": "2.9.0+cpu",
+    "ultralytics": "8.3.228",
+    "cuda_build": null,
+    "cuda_available": false,
+    "cuda_device_count": 0,
+    "ram_total_bytes": 16539521024,
+    "ram_available_bytes": 5332082688,
+    "gpus": [],
+    "source_images_uploaded": false
+  },
+  "device": "cpu",
+  "training_performed_in_this_command": false,
+  "wall_seconds": 1271.1965394999715
+}

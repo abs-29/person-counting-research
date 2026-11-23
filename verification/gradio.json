@@ -1,0 +1,38 @@
+{
+  "status": "PASS_FIXED_POLICY_APP_HTTP_INTEGRATION",
+  "checked_at_utc": "2026-11-22T19:41:15.196767+00:00",
+  "url": "http://127.0.0.1:7862",
+  "checkpoint": "C:\\Users\\abubo\\Downloads\\CC Dataset\\Person_Counting_Research\\model\\yolo11s.pt",
+  "checkpoint_sha256": "85a76fe86dd8afe384648546b56a7a78580c7cb7b404fc595f97969322d502d5",
+  "confidence": 0.25,
+  "inference_mode": "multiscale_detail",
+  "example_selection": "lowest COCO ID validation example with one person, and with zero people",
+  "checks": "real HTTP upload, genuine checkpoint inference, nonempty PNG, count equals boxes and CSV rows and JSON total",
+  "examples": [
+    {
+      "coco_id": 785,
+      "input_image": "C:\\Users\\abubo\\Downloads\\CC Dataset\\Person_Counting_Research\\data_yolo\\images\\validation\\coco_000000000785.jpg",
+      "ground_truth_count": 1,
+      "app_count": 1,
+      "elapsed_display": "1.923 seconds",
+      "saved_processed_image": "results\\inference\\http_check_deployment_selection_v3_coco_000000000785\\processed.png",
+      "saved_csv": "results\\inference\\http_check_deployment_selection_v3_coco_000000000785\\detections.csv",
+      "saved_json": "results\\inference\\http_check_deployment_selection_v3_coco_000000000785\\inference.json",
+      "count_box_csv_json_consistency": "PASS"
+    },
+    {
+      "coco_id": 285,
+      "input_image": "C:\\Users\\abubo\\Downloads\\CC Dataset\\Person_Counting_Research\\data_yolo\\images\\validation\\coco_000000000285.jpg",
+      "ground_truth_count": 0,
+      "app_count": 0,
+      "elapsed_display": "10.113 seconds",
+      "saved_processed_image": "results\\inference\\http_check_deployment_selection_v3_coco_000000000285\\processed.png",
+      "saved_csv": "results\\inference\\http_check_deployment_selection_v3_coco_000000000285\\detections.csv",
+      "saved_json": "results\\inference\\http_check_deployment_selection_v3_coco_000000000285\\inference.json",
+      "count_box_csv_json_consistency": "PASS"
+    }
+  ],
+  "public_sharing_enabled": false,
+  "source_images_uploaded_to_cloud": false,
+  "limitation": "Two functional examples; not an accuracy estimate or replacement for test metrics."
+}

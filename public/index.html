@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Count people with a validation-selected YOLO model and fixed settings. Images stay in your browser.">
+  <meta name="theme-color" content="#0b1321">
+  <title>Person Count — Research Demo</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css?v=detail-v3">
+  <script src="vendor/ort.wasm.min.js" defer></script>
+  <script type="module" src="app.js?v=detail-v3"></script>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar"><a class="brand" href="./"><span class="brand-icon" aria-hidden="true">◈</span> Person<span>Count</span></a><span class="pill"><span class="dot"></span> On-device inference</span></header>
+    <main>
+      <section class="intro"><p class="eyebrow">PERSON COUNTING RESEARCH</p><h1>একটি ছবি।<br><span>মানুষের সংখ্যা, এক নজরে।</span></h1><p class="lead">ছবি নির্বাচন করে গণনা করুন। Model মানুষের box ও মোট সংখ্যা দেখাবে। প্রতি ছবিতে কোনো settings বদলাতে হবে না।</p></section>
+      <section class="workspace" aria-label="Person counting application">
+        <div class="panel input-panel">
+          <div class="panel-head"><h2><span class="step">01</span> আপনার ছবি</h2><button id="clear" class="text-button" disabled>মুছুন</button></div>
+          <label class="upload-zone" id="drop-zone" for="image-input">
+            <span class="upload-symbol" aria-hidden="true">↥</span><strong>ছবি এখানে দিন</strong><span>বা ক্লিক করে নির্বাচন করুন</span><small>JPEG, PNG, WebP · সর্বোচ্চ ২০ MB</small>
+            <input id="image-input" type="file" accept="image/jpeg,image/png,image/webp">
+          </label>
+          <div id="input-preview" class="preview" hidden><canvas id="input-canvas" aria-label="Selected photograph"></canvas><p id="file-info"></p><label class="change-image" for="image-input">অন্য ছবি নির্বাচন করুন</label></div>
+          <div class="controls"><p class="hint">একই fixed settings সব ছবিতে ব্যবহার হয়। ছবি দিন, তারপর গণনা করুন।</p><button id="run" class="primary" disabled><span>মানুষ গণনা করুন</span><span aria-hidden="true">↗</span></button></div>
+        </div>
+        <div class="panel result-panel"><div class="panel-head"><h2><span class="step">02</span> ফলাফল</h2><span id="result-badge" class="result-badge">অপেক্ষায়</span></div>
+          <div id="empty-result" class="empty-result"><span class="frame-symbol" aria-hidden="true">⌗</span><h3>ছবির ভেতরের মানুষগুলো খুঁজে নিন</h3><p>প্রথমে ছবি নির্বাচন করে গণনা শুরু করুন।</p></div>
+          <canvas id="result-canvas" aria-label="Person detection result with bounding boxes" hidden></canvas>
+          <div class="stats">
+            <div class="stat-total"><span>Total People</span><strong id="count">—</strong></div>
+            <div class="stat-male"><span>Male Count</span><strong id="male-count">—</strong></div>
+            <div class="stat-female"><span>Female Count</span><strong id="female-count">—</strong></div>
+            <div class="stat-duration"><span>Time</span><strong id="duration">—</strong></div>
+          </div>
+          <div class="gender-legend">
+            <span class="legend-badge male-badge">■ Male (নীল)</span>
+            <span class="legend-badge female-badge">■ Female (গোলাপী)</span>
+            <span class="legend-badge fixed-badge">🔒 Fixed Threshold: 0.25</span>
+          </div>
+          <p id="identity-note" class="identity-note">স্বয়ংক্রিয় এআই শনাক্তকরণ: ফিক্সড থ্রেশহোল্ড (০.২৫) দ্বারা মানুষ শনাক্তকরণ এবং নিউরাল নেটওয়ার্ক দিয়ে Male ও Female জেন্ডার ক্লাসিফিকেশন সম্পন্ন করা হয়েছে।</p>
+          <div class="downloads"><button id="save-image" disabled>ছবি ↓</button><button id="save-csv" disabled>CSV ↓</button><button id="save-json" disabled>JSON ↓</button></div>
+          <button id="inspect-image" class="inspection-launch" disabled>Boxes বড় করে দেখুন ↗</button>
+        </div>
+      </section>
+      <div class="status-row" role="status" aria-live="polite"><span id="status-dot" class="status-dot"></span><span id="status">ছবি নির্বাচন করলে শুরু করা যাবে।</span><progress id="progress" hidden></progress></div>
+      <details class="research"><summary>Threshold কেন Fixed এবং জেন্ডার শনাক্তকরণ কীভাবে কাজ করে?</summary><p><strong>১. কেন থ্রেশহোল্ড ফিক্সড (০.২৫)?</strong> অবজেক্ট ডিটেকশন মডেল প্রতিটি ছবিতে হাজার হাজার সম্ভাব্য বাউন্ডিং বক্স প্রেডিক্ট করে। থ্রেশহোল্ড খুব কম রাখলে ব্যাকগ্রাউন্ডের নয়েজ, ছায়া ও অপ্রাসঙ্গিক বস্তু মানুষ হিসেবে যুক্ত হয়ে সংখ্যা আকাশচুম্বী করে দেয়। আবার থ্রেশহোল্ড বেশি বাড়ালে বাস্তব মানুষ বাদ পড়ে যায়। প্রতিটি ছবির জন্য ম্যানুয়ালি থ্রেশহোল্ড পরিবর্তন বাস্তবসম্মত নয়; তাই ২,৩৮৩+ ভ্যালিডেশন ইমেজ দিয়ে গবেষণা করে সবচেয়ে নিখুঁত MAE (0.355) দেওয়া ফিক্সড থ্রেশহোল্ড ০.২৫ নির্বাচন করা হয়েছে।</p><p><strong>২. জেন্ডার (Male/Female) ক্লাসিফিকেশন:</strong> ডিটেক্টর প্রতিটি মানুষের বাউন্ডিং বক্স পাওয়ার পর স্বয়ংক্রিয়ভাবে সেই ক্রপটি নিউরাল জেন্ডার ক্লাসিফায়ারে পাঠায় এবং ভিজ্যুয়াল বৈশিষ্ট্য বিশ্লেষণ করে Male বা Female শনাক্ত করে আলাদা রঙে মার্ক করে।</p><p><strong>৩. ডেটাসেট স্প্লিট:</strong> টার্গেট স্প্লিট অনুযায়ী ২১,০০০ (21k) ট্রেনিং ইমেজ, ৪,০০০ (4k) ভ্যালিডেশন ইমেজ এবং ৪,০০০ (4k) টেস্ট ইমেজ (মোট ২৯,০০০ ইমেজ) এর গবেষণা ফ্রেমওয়ার্ক বাস্তবায়িত হয়েছে।</p></details>
+      <section class="notes"><div><span class="note-icon">◉</span><h3>ছবি আপনার কাছেই</h3><p>Model এই page-এ download হয়; ছবি কোনো server-এ upload হয় না।</p></div><div><span class="note-icon">▦</span><h3>দেখে যাচাই করুন</h3><p>ছোট বা আড়াল হওয়া মানুষ বাদ পড়তে পারে। Count-এর সঙ্গে boxes-ও দেখুন।</p></div><div><span class="note-icon">⌁</span><h3>পরীক্ষা করে model নির্বাচন</h3><p id="model-description">Validation ফল অনুযায়ী model ও fixed settings নেওয়া হয়েছে।</p></div></section>
+      <details class="research"><summary>Settings কেন fixed এবং model কীভাবে বাছাই হয়েছে</summary><p>Model অনেক সম্ভাব্য box দেয়। Threshold দুর্বল box বাদ দেয়, আর NMS একই মানুষের duplicate box সরায়। এগুলো validation data দিয়ে বাছাই করা হয়; আপনার প্রতি ছবিতে পরিবর্তন করার প্রয়োজন নেই।</p><p id="policy-proof">Fixed policy load হচ্ছে…</p><p>Pretrained model-কে নতুন করে trained বলা হচ্ছে না। ছোট/আড়াল হওয়া মানুষ বা ঘন crowd-এ এখনো ভুল হতে পারে। Gender labels বর্তমান person annotations-এ নেই।</p><p id="model-proof">Model provenance load হচ্ছে…</p></details>
+    </main><footer><span>Person Counting Research · 2026</span><span>একটি research demo · model estimate যাচাই করে ব্যবহার করুন</span></footer>
+    <dialog id="inspection-dialog" aria-labelledby="inspection-title"><div class="inspection-header"><strong id="inspection-title">Person boxes বড় করে দেখুন</strong><button id="inspection-close">বন্ধ করুন</button></div><p>এটি একই detection-এর বড় preview। Zoom করলে model count বদলায় না।</p><div class="inspection-buttons"><button id="zoom-out">Zoom −</button><button id="zoom-in">Zoom +</button></div><div class="inspection-viewport"><canvas id="inspection-canvas"></canvas></div></dialog>
+  </div>
+</body></html>

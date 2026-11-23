@@ -1,0 +1,112 @@
+{
+  "scope": "Validation only; same fixed small-person definition for both resolutions",
+  "small_definition": "sqrt(box area) below 32 pixels after scaling the whole image long side to 640",
+  "test_used": false,
+  "models": [
+    {
+      "name": "YOLO11s",
+      "input_size": 640,
+      "fixed_confidence": 0.25,
+      "small_person_instances": 943,
+      "small_person_detected": 443,
+      "small_person_recall_iou50": 0.46977730646871685,
+      "tiny_person_instances": 377,
+      "tiny_person_detected": 87,
+      "tiny_person_recall_iou50": 0.23076923076923078,
+      "person_positive_images": 1230,
+      "person_positive_exact_accuracy": 0.6138211382113821,
+      "person_positive_mae": 0.6666666666666666,
+      "crowded_images": 225,
+      "crowded_exact_accuracy": 0.21333333333333335,
+      "crowded_mae": 1.8133333333333332,
+      "precision_at_frozen_conf_iou50": 0.8188116173727684,
+      "recall_at_frozen_conf_iou50": 0.789568345323741,
+      "illustrative_failure_cases": [
+        {
+          "coco_id": 243034,
+          "ground_truth": 10,
+          "predicted_count": 3,
+          "image_width": 427,
+          "image_height": 640
+        },
+        {
+          "coco_id": 160772,
+          "ground_truth": 10,
+          "predicted_count": 1,
+          "image_width": 640,
+          "image_height": 512
+        }
+      ]
+    },
+    {
+      "name": "YOLO11s 1024",
+      "input_size": 1024,
+      "fixed_confidence": 0.35,
+      "small_person_instances": 943,
+      "small_person_detected": 457,
+      "small_person_recall_iou50": 0.48462354188759277,
+      "tiny_person_instances": 377,
+      "tiny_person_detected": 115,
+      "tiny_person_recall_iou50": 0.3050397877984085,
+      "person_positive_images": 1230,
+      "person_positive_exact_accuracy": 0.5821138211382114,
+      "person_positive_mae": 0.7219512195121951,
+      "crowded_images": 225,
+      "crowded_exact_accuracy": 0.24888888888888888,
+      "crowded_mae": 1.8977777777777778,
+      "precision_at_frozen_conf_iou50": 0.8489761092150171,
+      "recall_at_frozen_conf_iou50": 0.7669578622816033,
+      "illustrative_failure_cases": [
+        {
+          "coco_id": 243034,
+          "ground_truth": 10,
+          "predicted_count": 1,
+          "image_width": 427,
+          "image_height": 640
+        },
+        {
+          "coco_id": 160772,
+          "ground_truth": 10,
+          "predicted_count": 2,
+          "image_width": 640,
+          "image_height": 512
+        }
+      ]
+    },
+    {
+      "name": "YOLO11s multi-scale",
+      "input_size": 640,
+      "fixed_confidence": 0.25,
+      "small_person_instances": 943,
+      "small_person_detected": 501,
+      "small_person_recall_iou50": 0.5312831389183457,
+      "tiny_person_instances": 377,
+      "tiny_person_detected": 126,
+      "tiny_person_recall_iou50": 0.33421750663129973,
+      "person_positive_images": 1230,
+      "person_positive_exact_accuracy": 0.6227642276422765,
+      "person_positive_mae": 0.6390243902439025,
+      "crowded_images": 225,
+      "crowded_exact_accuracy": 0.2311111111111111,
+      "crowded_mae": 1.6888888888888889,
+      "precision_at_frozen_conf_iou50": 0.8304904051172708,
+      "recall_at_frozen_conf_iou50": 0.8006166495375129,
+      "illustrative_failure_cases": [
+        {
+          "coco_id": 243034,
+          "ground_truth": 10,
+          "predicted_count": 3,
+          "image_width": 427,
+          "image_height": 640
+        },
+        {
+          "coco_id": 160772,
+          "ground_truth": 10,
+          "predicted_count": 2,
+          "image_width": 640,
+          "image_height": 512
+        }
+      ]
+    }
+  ]
+}

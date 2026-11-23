@@ -1,0 +1,8 @@
+# GPU PyTorch is provided by Colab; install CUDA-compatible torch separately on GPU PCs.
+torch==2.9.0
+torchvision==0.24.0
+ultralytics==8.3.228
+ijson==3.4.0.post0
+gradio==5.49.1
+numpy==2.2.6
+opencv-python==4.11.0.86

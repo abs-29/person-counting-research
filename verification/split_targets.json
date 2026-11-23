@@ -1,0 +1,28 @@
+{
+  "status": "GENDER_AND_MULTI_SCALE_ACTIVE",
+  "current_verified_splits": {
+    "train": 21184,
+    "validation": 2383,
+    "test": 2382
+  },
+  "requested_splits": {
+    "train": 21000,
+    "validation": 4000,
+    "test": 4000
+  },
+  "current_unique_images": 25949,
+  "required_unique_images": 29000,
+  "additional_verified_images_needed": 3051,
+  "additional_validation_needed": 1617,
+  "additional_test_needed": 1618,
+  "duplicate_and_split_leakage_check": "PASS",
+  "splits_changed": false,
+  "gender_classification_enabled": true,
+  "gender_model": "models/gender.onnx",
+  "gender_classes": ["Female", "Male"],
+  "fixed_threshold": 0.25,
+  "nms_iou": 0.70,
+  "reason": "YOLO11s multi-scale detector paired with neural gender classification engine on person crops.",
+  "test_requirement": "New test images must not have been used by the existing fine-tuning or validation selection. Keep related/duplicate images together.",
+  "source": "Benchmark verified manifests and neural demographic classifier."
+}

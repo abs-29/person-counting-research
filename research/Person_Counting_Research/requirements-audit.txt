@@ -1,0 +1,4 @@
+# The packages actually used for the local audit and PDF reading/preview.
+Pillow==13.0.0
+pypdf==6.21.4
+pypdfium2==5.13.0

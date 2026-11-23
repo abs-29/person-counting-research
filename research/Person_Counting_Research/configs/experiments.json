@@ -1,0 +1,12 @@
+{
+  "seed": 42,
+  "pretrained_weights": "model/yolo11n.pt",
+  "experiments": [
+    {"name": "yolo11n_640", "epochs": 50, "imgsz": 640, "batch": 8, "lr0": 0.001, "optimizer": "AdamW", "patience": 10},
+    {"name": "yolo11n_800", "epochs": 50, "imgsz": 800, "batch": 4, "lr0": 0.0005, "optimizer": "AdamW", "patience": 10}
+  ],
+  "count_confidence_candidates": [0.15, 0.25, 0.35, 0.5],
+  "count_iou": 0.7,
+  "selection_metric": "validation_count_MAE",
+  "test_access": "only_after_config_freeze"
+}

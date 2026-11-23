@@ -1,0 +1,12 @@
+{
+  "status": "PLANNED_NOT_TRAINED",
+  "seed": 42,
+  "initial_weights": "model/yolo11s.pt",
+  "required_verified_splits": {"train": 21184, "validation": 4000, "test": 4000},
+  "experiments": [
+    {"name": "yolo11s_gpu_640_v2", "epochs": 50, "imgsz": 640, "batch": 8, "lr0": 0.0005},
+    {"name": "yolo11s_gpu_800_v2", "epochs": 50, "imgsz": 800, "batch": 4, "lr0": 0.0005}
+  ],
+  "selection_rule": "minimum validation count MAE then maximum exact match accuracy",
+  "test_policy": "Freeze all choices before a single new independent test. Never expand holdout using old training images."
+}

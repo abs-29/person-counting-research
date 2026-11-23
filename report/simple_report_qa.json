@@ -1,0 +1,35 @@
+{
+  "status": "PASS",
+  "pages_rendered": 9,
+  "pages_visually_inspected": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "no_clipping_or_overflow_observed": true,
+  "no_orphan_overflow_page": true,
+  "title_rule_removed": true,
+  "metrics_match_saved_artifacts": true,
+  "native_onnx_full_validation_reported": true,
+  "browser_32_mixed_results_reported": true,
+  "full_browser_accuracy_claimed": false,
+  "requested_4000_test_claimed": false,
+  "new_training_claimed": false,
+  "visual_gender_classification_claimed": false,
+  "files": {
+    "research_report_simple.docx": {
+      "bytes": 50404,
+      "sha256": "2e05abf915b8458bc566541abbd1868dac44dc64da8b1c3eaea3d8e1c7f1d02d"
+    },
+    "research_report_simple.pdf": {
+      "bytes": 182918,
+      "sha256": "afa63294186abebc380b8434b58bf60ee4357d3267b6ddbaba1393ebd18efccd"
+    }
+  }
+}

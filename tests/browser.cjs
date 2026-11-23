@@ -1,0 +1,110 @@
+/** Isolated local app test. Never attaches to a user's signed-in browser. */
+const fs = require('node:fs');
+const path = require('node:path');
+const assert = require('node:assert/strict');
+const crypto = require('node:crypto');
+const {chromium} = require(process.env.PLAYWRIGHT_PATH || 'playwright');
+
+(async () => {
+  const root = path.resolve(__dirname, '..');
+  const model = JSON.parse(fs.readFileSync(path.join(root,'public/model.json'),'utf8'));
+  const output = path.join(root, 'tmp');
+  fs.mkdirSync(output, {recursive: true});
+  const dataset = process.env.PERSON_COUNTING_DATASET || path.resolve(root, '../Person_Counting_Research/data_yolo/images/validation');
+  const browser = await chromium.launch({headless: true, ...(process.env.CHROME_PATH ? {executablePath:process.env.CHROME_PATH} : {})});
+  const page = await browser.newPage({viewport:{width:1280,height:1100},acceptDownloads:true});
+  const requests = [];
+  const errors = [];
+  // The test browser is restricted to the local preview; it has no user profile.
+  await page.route('**/*', route => {
+    const url = new URL(route.request().url());
+    if (url.hostname !== '127.0.0.1' && url.hostname !== 'localhost') return route.abort();
+    return route.continue();
+  });
+  page.on('request', request => requests.push({method:request.method(),url:request.url()}));
+  page.on('pageerror', error => errors.push(error.message));
+  try {
+    await page.goto('http://127.0.0.1:4173', {waitUntil:'networkidle'});
+    assert.equal(await page.locator('#run').isDisabled(), true);
+    assert.equal(await page.locator('input[type="range"], #confidence').count(), 0);
+    assert.equal(await page.locator('#male-count').textContent(), '—');
+    assert.equal(await page.locator('#female-count').textContent(), '—');
+    await page.locator('#image-input').setInputFiles(path.join(dataset,'coco_000000000785.jpg'));
+    await page.locator('#run').waitFor({state:'visible'});
+    await page.waitForFunction(() => !document.getElementById('run').disabled);
+    await page.locator('#run').click();
+    await page.waitForFunction(() => document.getElementById('result-badge').textContent === 'সম্পন্ন', null, {timeout:120000});
+    const positiveCount = Number(await page.locator('#count').textContent());
+    assert.equal(positiveCount, 1);
+    await page.locator('#inspect-image').click();
+    assert.equal(await page.locator('#inspection-dialog').evaluate(el=>el.open),true);
+    await page.locator('#zoom-in').click();
+    assert.equal(Number(await page.locator('#count').textContent()),positiveCount);
+    await page.locator('#inspection-close').click();
+    const downloadPromise = page.waitForEvent('download');
+    await page.locator('#save-json').click();
+    const download = await downloadPromise;
+    const jsonPath = path.join(output,'browser-inference.json');
+    await download.saveAs(jsonPath);
+    const payload = JSON.parse(fs.readFileSync(jsonPath,'utf8'));
+    assert.equal(payload.total_people_count, payload.boxes.length);
+    assert.equal(payload.total_people_count, positiveCount);
+    assert.equal(payload.confidence_threshold, model.confidence);
+    assert.equal(payload.confidence_policy, 'fixed_validation_selected');
+    assert.equal(payload.inference_mode, model.inference_mode);
+    assert.deepEqual(payload.input_sizes, [model.input_size, model.fusion.detail_input_size]);
+    assert.deepEqual(payload.detail_policy, model.fusion);
+    assert.equal(payload.gender_counts, null);
+    await page.screenshot({path:path.join(output,'browser-desktop.png'),fullPage:true});
+    await page.setViewportSize({width:390,height:844});
+    await page.screenshot({path:path.join(output,'browser-mobile.png'),fullPage:true});
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), true);
+    await page.setViewportSize({width:1280,height:1100});
+    await page.locator('#clear').click();
+    assert.equal(await page.locator('#run').isDisabled(), true);
+    await page.locator('#image-input').setInputFiles(path.join(dataset,'coco_000000000285.jpg'));
+    await page.waitForFunction(() => !document.getElementById('run').disabled);
+    await page.locator('#run').click();
+    await page.waitForFunction(() => document.getElementById('result-badge').textContent === 'সম্পন্ন', null, {timeout:120000});
+    const negativeCount = Number(await page.locator('#count').textContent());
+    assert.equal(negativeCount, 0);
+    // Synthetic UI fixture only: these supplied records are deliberately not
+    // annotations of a real person and do not measure gender accuracy.
+    const png=await page.evaluate(()=>{const c=document.createElement('canvas');c.width=320;c.height=240;const ctx=c.getContext('2d');ctx.fillStyle='#808080';ctx.fillRect(0,0,320,240);return c.toDataURL('image/png').split(',')[1];});
+    const buffer=Buffer.from(png,'base64');
+    await page.locator('#image-input').setInputFiles({name:'synthetic-ui-fixture.png',mimeType:'image/png',buffer});
+    await page.waitForFunction(()=>!document.getElementById('run').disabled);
+    const metadata={source:'consented_self_report',consent_confirmed:true,image_sha256:crypto.createHash('sha256').update(buffer).digest('hex'),records:[{person_id:'synthetic-record-a',gender:'male'},{person_id:'synthetic-record-b',gender:'female'}]};
+    await page.locator('#metadata-input').setInputFiles({name:'synthetic-self-report-ui-test.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(metadata))});
+    await page.waitForFunction(()=>document.getElementById('male-count').textContent==='1');
+    assert.equal(await page.locator('#female-count').textContent(),'1');
+    await page.locator('#run').click();
+    await page.waitForFunction(()=>document.getElementById('result-badge').textContent==='সম্পন্ন',null,{timeout:120000});
+    assert.equal(Number(await page.locator('#count').textContent()),0);
+    assert.match(await page.locator('#metadata-status').textContent(),/মেলেনি/);
+    const metadataDownloadPromise=page.waitForEvent('download');await page.locator('#save-json').click();
+    const metadataDownload=await metadataDownloadPromise;const metadataOutput=path.join(output,'synthetic-metadata-export.json');
+    await metadataDownload.saveAs(metadataOutput);const metadataResult=JSON.parse(fs.readFileSync(metadataOutput,'utf8'));
+    assert.deepEqual(metadataResult.gender_counts,{male:1,female:1,other:0,not_provided:0});
+    assert.equal(metadataResult.gender_counts_verified_by_app,false);assert.equal(metadataResult.gender_inferred_from_image,false);
+    assert.equal(metadataResult.total_people_count,0);assert.equal(Object.hasOwn(metadataResult,'records'),false);
+    await page.goto('http://127.0.0.1:4173/?confidence=0.01', {waitUntil:'networkidle'});
+    await page.locator('#image-input').setInputFiles(path.join(dataset,'coco_000000000785.jpg'));
+    await page.waitForFunction(() => !document.getElementById('run').disabled);
+    await page.locator('#run').click();
+    await page.waitForFunction(() => document.getElementById('result-badge').textContent === 'সম্পন্ন', null, {timeout:120000});
+    assert.equal(Number(await page.locator('#count').textContent()), positiveCount);
+    assert.equal(await page.locator('#male-count').textContent(),'—');
+    assert.equal(await page.locator('#female-count').textContent(),'—');
+    assert.equal(requests.some(request => request.method === 'POST'), false);
+    assert.deepEqual(errors, []);
+    const result = {status:'PASS',positive_count:positiveCount,zero_person_count:negativeCount,model_sha256:payload.onnx_sha256,checkpoint_sha256:payload.checkpoint_sha256,fixed_confidence:payload.confidence_threshold,inference_mode:payload.inference_mode,input_sizes:payload.input_sizes,threshold_slider_present:false,reload_and_query_parameter_count_stable:true,gender_inference_performed:false,self_report_counts_fixture_passed:true,provided_counts_json_export_passed:true,record_total_mismatch_shown:true,self_report_fixture_is_synthetic_not_study_labels:true,metadata_clears_for_new_image:true,inspection_zoom_keeps_count:true,json_count_matches_boxes:true,mobile_horizontal_overflow:false,photo_upload_requests:0,scope:'Functional inference and UI tests; not a count or gender accuracy benchmark'};
+    fs.writeFileSync(path.join(output,'browser-verification.json'),JSON.stringify(result,null,2));
+    console.log(JSON.stringify(result,null,2));
+  } catch (error) {
+    console.error('Browser status:',await page.locator('#status').textContent().catch(() => 'unavailable'));
+    console.error('Page errors:',errors);
+    await page.screenshot({path:path.join(output,'browser-failure.png'),fullPage:true});
+    throw error;
+  } finally { await browser.close(); }
+})().catch(error => { console.error(error); process.exitCode = 1; });

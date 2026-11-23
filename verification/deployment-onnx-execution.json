@@ -1,0 +1,38 @@
+{
+  "status": "COMPLETED",
+  "operation": "actual_single_image_onnx_validation",
+  "images": 2383,
+  "manifest_sha256": "3384464358765d52d33b71663f5c96fff54f1e6fd98937d41bbd8f043b45db83",
+  "onnx_sha256": "e5146bd75a11c009f3c159b0f7405bcccd680c55cfeed93a3e4a9b58eb1d4aa4",
+  "sizes": [
+    640,
+    1024
+  ],
+  "test_used": false,
+  "training_performed": false,
+  "interpolation": "PIL decoded RGB, OpenCV INTER_LINEAR; browser canvas/WASM can differ",
+  "fusion": {
+    "detail_input_size": 1024,
+    "detail_confidence": 0.35,
+    "max_normalized_side": 32,
+    "match_iou": 0.5,
+    "consensus_floor": 0.5,
+    "support_confidence": 0.15
+  },
+  "wall_seconds": 1144.0660519999801,
+  "metrics": {
+    "base_count": {
+      "images": 2383,
+      "exact_match_accuracy": 0.7721359630717582,
+      "mae": 0.39697859840537136,
+      "rmse": 1.0769784125269632
+    },
+    "fused_count": {
+      "images": 2383,
+      "exact_match_accuracy": 0.7746537977339488,
+      "mae": 0.37431808644565673,
+      "rmse": 0.9981098376464959
+    }
+  },
+  "scope": "Native ONNX deployment-geometry validation, not a full browser accuracy benchmark"
+}

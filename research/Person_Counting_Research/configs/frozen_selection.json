@@ -1,0 +1,103 @@
+{
+  "frozen": true,
+  "selection_used_test_predictions": false,
+  "models": [
+    {
+      "validation_run": "pretrained_person_validation",
+      "weights": "model/yolo11n.pt",
+      "weights_sha256": "0ebbc80d4a7680d14987a577cd21342b65ecfd94632bd9a8da63ae6417644ee1",
+      "confidence": 0.25,
+      "validation_mae": 0.46454049517415025,
+      "validation_exact_match_accuracy": 0.7557700377675199,
+      "confidence_search": [
+        {
+          "confidence": 0.15,
+          "mae": 0.56105749055812,
+          "exact_match_accuracy": 0.7213596307175829
+        },
+        {
+          "confidence": 0.25,
+          "mae": 0.46454049517415025,
+          "exact_match_accuracy": 0.7557700377675199
+        },
+        {
+          "confidence": 0.35,
+          "mae": 0.5165757448594209,
+          "exact_match_accuracy": 0.7637431808644566
+        },
+        {
+          "confidence": 0.5,
+          "mae": 0.6554762903902643,
+          "exact_match_accuracy": 0.7507343684431389
+        }
+      ],
+      "imgsz": 640
+    },
+    {
+      "validation_run": "cpu_pilot_validation",
+      "weights": "model/cpu_pilot_best.pt",
+      "weights_sha256": "891b4d7ee0ff742245db60f670f9b145ec76d8f45d7e767438bc569b53a6d097",
+      "confidence": 0.5,
+      "validation_mae": 0.7230381871590432,
+      "validation_exact_match_accuracy": 0.6596726814939152,
+      "confidence_search": [
+        {
+          "confidence": 0.15,
+          "mae": 1.9571968107427613,
+          "exact_match_accuracy": 0.5174150230801511
+        },
+        {
+          "confidence": 0.25,
+          "mae": 1.0562316407889216,
+          "exact_match_accuracy": 0.5971464540495174
+        },
+        {
+          "confidence": 0.35,
+          "mae": 0.7738145195132187,
+          "exact_match_accuracy": 0.6336550566512799
+        },
+        {
+          "confidence": 0.5,
+          "mae": 0.7230381871590432,
+          "exact_match_accuracy": 0.6596726814939152
+        }
+      ],
+      "imgsz": 640
+    }
+  ],
+  "selected": {
+    "validation_run": "pretrained_person_validation",
+    "weights": "model/yolo11n.pt",
+    "weights_sha256": "0ebbc80d4a7680d14987a577cd21342b65ecfd94632bd9a8da63ae6417644ee1",
+    "confidence": 0.25,
+    "validation_mae": 0.46454049517415025,
+    "validation_exact_match_accuracy": 0.7557700377675199,
+    "confidence_search": [
+      {
+        "confidence": 0.15,
+        "mae": 0.56105749055812,
+        "exact_match_accuracy": 0.7213596307175829
+      },
+      {
+        "confidence": 0.25,
+        "mae": 0.46454049517415025,
+        "exact_match_accuracy": 0.7557700377675199
+      },
+      {
+        "confidence": 0.35,
+        "mae": 0.5165757448594209,
+        "exact_match_accuracy": 0.7637431808644566
+      },
+      {
+        "confidence": 0.5,
+        "mae": 0.6554762903902643,
+        "exact_match_accuracy": 0.7507343684431389
+      }
+    ],
+    "imgsz": 640
+  },
+  "imgsz": 640,
+  "count_confidence": 0.25,
+  "selection_rule": "minimum validation count MAE, then maximum exact-match accuracy; same validation images",
+  "test_scope": "held out from our fine-tuning, not guaranteed unseen in foundation-model development"
+}

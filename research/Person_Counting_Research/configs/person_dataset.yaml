@@ -1,0 +1,6 @@
+path: C:/Users/abubo/Downloads/CC Dataset/Person_Counting_Research/data_yolo
+train: images/train
+val: images/validation
+test: images/test
+names:
+  0: person

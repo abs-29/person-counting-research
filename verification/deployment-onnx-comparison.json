@@ -1,0 +1,76 @@
+{
+  "status": "COMPLETED",
+  "scope": "Native ONNX deployment-geometry validation, not a full browser accuracy benchmark",
+  "engine": "onnxruntime native CPU",
+  "preprocessing": "PIL decoded RGB, OpenCV INTER_LINEAR; browser canvas/WASM can differ",
+  "test_used": false,
+  "training_performed": false,
+  "manifest_sha256": "3384464358765d52d33b71663f5c96fff54f1e6fd98937d41bbd8f043b45db83",
+  "onnx_sha256": "e5146bd75a11c009f3c159b0f7405bcccd680c55cfeed93a3e4a9b58eb1d4aa4",
+  "prediction_archive_sha256": "3f92bb673a52c2cda8a4be55617f1700ae6c30612ce231b44b341400d0b53a47",
+  "fusion": {
+    "detail_input_size": 1024,
+    "detail_confidence": 0.35,
+    "max_normalized_side": 32,
+    "match_iou": 0.5,
+    "consensus_floor": 0.5,
+    "support_confidence": 0.15
+  },
+  "wall_seconds": 1144.0660519999801,
+  "models": [
+    {
+      "mode": "single_scale",
+      "images": 2383,
+      "exact_match_accuracy": 0.7721359630717582,
+      "mae": 0.39697859840537136,
+      "rmse": 1.0769784125269632,
+      "positive_images": 1230,
+      "positive_exact_accuracy": 0.6032520325203252,
+      "positive_mae": 0.7016260162601626,
+      "crowded_images": 225,
+      "crowded_mae": 1.9422222222222223,
+      "small_instances": 943,
+      "small_found": 418,
+      "small_recall_iou50": 0.4432661717921527,
+      "tiny_instances": 377,
+      "tiny_found": 74,
+      "tiny_recall_iou50": 0.1962864721485411,
+      "precision_iou50": 0.8167384284176534,
+      "recall_iou50": 0.7798047276464543
+    },
+    {
+      "mode": "multiscale_detail",
+      "images": 2383,
+      "exact_match_accuracy": 0.7746537977339488,
+      "mae": 0.37431808644565673,
+      "rmse": 0.9981098376464959,
+      "positive_images": 1230,
+      "positive_exact_accuracy": 0.6032520325203252,
+      "positive_mae": 0.6723577235772358,
+      "crowded_images": 225,
+      "crowded_mae": 1.808888888888889,
+      "small_instances": 943,
+      "small_found": 497,
+      "small_recall_iou50": 0.5270413573700954,
+      "tiny_instances": 377,
+      "tiny_found": 117,
+      "tiny_recall_iou50": 0.3103448275862069,
+      "precision_iou50": 0.8261333333333334,
+      "recall_iou50": 0.7959917780061665
+    }
+  ],
+  "map_status": "Not recomputed; do not reuse a single-scale AP curve",
+  "small_definition": "sqrt(box area) <32 after longest-side normalization to 640; tiny <16",
+  "browser_32_diagnostic_count_agreement": [
+    {
+      "mode": "single_scale",
+      "images": 32,
+      "identical_counts": 31
+    },
+    {
+      "mode": "multiscale_detail",
+      "images": 32,
+      "identical_counts": 31
+    }
+  ]
+}
