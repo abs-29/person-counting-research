@@ -2,7 +2,7 @@ import { letterbox, decodePersonOutput, rgbaToCHW, mergeDetailDetections, cropTo
 
 const $ = id => document.getElementById(id);
 const imageInput = $('image-input');
-const state = { image: null, file: null, busy: false, result: null, version: 0, fileSha:null };
+const state = { image: null, file: null, busy: false, result: null, version: 0 };
 let sessionPromise;
 let genderSessionPromise;
 const metadataPromise = fetch('model.json', { cache: 'no-store' }).then(async response => {
@@ -45,38 +45,7 @@ function resetResults() {
   for (const id of ['save-image', 'save-csv', 'save-json', 'inspect-image']) $(id).disabled = true;
 }
 
-async function selectedImageHash() {
-  const file=state.file, version=state.version;
-  if (!file) throw new Error('আগে ছবি নির্বাচন করুন।');
-  if (state.fileSha) return state.fileSha;
-  const digest=await crypto.subtle.digest('SHA-256',await file.arrayBuffer());
-  if (state.version !== version) throw new Error('ছবি বদলেছে। আবার চেষ্টা করুন।');
-  state.fileSha=[...new Uint8Array(digest)].map(v=>v.toString(16).padStart(2,'0')).join('');
-  return state.fileSha;
-}
 
-$('metadata-template').addEventListener('click', async () => {
-  try {
-    const data={source:'consented_self_report',consent_confirmed:false,image_sha256:await selectedImageHash(),records:[]};
-    save(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),'self-report-template.json');
-    $('metadata-status').textContent='Template-এর records-এ unique person_id ও ব্যক্তির নিজের দেওয়া gender label রাখুন। Allowed: male, female, other, not_provided। সম্মতি নিশ্চিত থাকলেই consent_confirmed true দিন।';
-  } catch(error) { $('metadata-status').textContent=error.message; }
-});
-$('metadata-input').addEventListener('change', async e => {
-  const file=e.target.files[0]; if (!file || state.busy) return;
-  const version=state.version;
-  try {
-    if (file.size>500000) throw new Error('JSON file 500 KB-এর ছোট হতে হবে।');
-    const text=await file.text(), hash=await selectedImageHash();
-    if (version !== state.version) return;
-    state.selfReport=parseSelfReportedMetadata(text,hash);
-    syncProvidedCounts();
-  } catch(error) {
-    if (version !== state.version) return;
-    state.selfReport=null;syncProvidedCounts();
-    $('metadata-status').textContent=error.message || 'JSON পড়া যায়নি।';
-  }
-});
 
 function paintImage(canvas, image, maximumSide=1800) {
   const scale = Math.min(1, maximumSide / Math.max(image.width, image.height));
@@ -99,7 +68,6 @@ async function loadFile(file) {
     state.image?.close();
     state.image = image;
     state.file = file;
-    state.fileSha=null;
     resetResults();
     paintImage($('input-canvas'), image);
     $('drop-zone').hidden = true;
@@ -126,7 +94,6 @@ $('clear').addEventListener('click', () => {
   state.image?.close();
   state.image = null;
   state.file = null;
-  state.fileSha=null;
   imageInput.value = '';
   $('drop-zone').hidden = false;
   $('input-preview').hidden = true;
