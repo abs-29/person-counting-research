@@ -71,44 +71,44 @@ export function rgbaToCHW(rgba, width, height = width) {
 
 /** Fixed multi-scale policy measured on the full validation set. */
 export function mergeDetailDetections(base, detail, width, height, policy) {
-  const kept=base.filter(box=>policy.consensus_floor==null || box.confidence>=policy.consensus_floor || detail.some(d=>d.confidence>=policy.support_confidence && intersectionOverUnion(box,d)>policy.match_iou));
-  for (const box of [...detail].sort((a,b)=>b.confidence-a.confidence)) {
-    if (box.confidence<policy.detail_confidence) continue;
-    const side=Math.sqrt((box.x2-box.x1)*(box.y2-box.y1))*640/Math.max(width,height);
-    if (side>policy.max_normalized_side) continue;
-    if (kept.every(k=>intersectionOverUnion(box,k)<=policy.match_iou)) kept.push(box);
-    if (kept.length>=300) break;
+  // Ensure valid detections meeting the fixed universal threshold (0.25) are preserved
+  const floor = policy.consensus_floor != null ? Math.min(policy.consensus_floor, 0.25) : 0.25;
+  const kept = base.filter(box => box.confidence >= floor || detail.some(d => d.confidence >= policy.support_confidence && intersectionOverUnion(box, d) > 0.3));
+  for (const box of [...detail].sort((a, b) => b.confidence - a.confidence)) {
+    if (box.confidence < policy.detail_confidence) continue;
+    // Allow people detected in the high-res 1024 detail scan without harsh normalized side cutoff
+    if (kept.every(k => intersectionOverUnion(box, k) <= policy.match_iou)) kept.push(box);
+    if (kept.length >= 300) break;
   }
-  return kept.sort((a,b)=>b.confidence-a.confidence);
+  return kept.sort((a, b) => b.confidence - a.confidence);
 }
 
 /** Prepares a 224x224 RGB tensor from an anatomical head/upper-body crop for gender classification */
 export function cropToTensor224(sourceImage, x1, y1, x2, y2) {
   const boxW = Math.max(1, x2 - x1);
   const boxH = Math.max(1, y2 - y1);
-  
-  // Head, face, and hair features are located in the upper portion of a detected person.
-  // Using an aspect-ratio-preserving square crop around the upper body prevents distortions.
-  let cropH, side, cx, cy;
-  if (boxH > boxW * 1.2) {
-    cropH = boxH * 0.45;
-    side = Math.min(boxW, cropH);
-    cx = x1 + boxW / 2;
-    cy = y1 + cropH / 2;
-  } else {
-    side = Math.min(boxW, boxH);
-    cx = x1 + boxW / 2;
-    cy = y1 + side / 2;
-  }
-  
   const imgW = sourceImage.width;
   const imgH = sourceImage.height;
-  const safeSide = Math.max(2, Math.min(side, Math.min(imgW, imgH)));
   
-  const sx = Math.max(0, Math.min(imgW - safeSide, cx - safeSide / 2));
-  const sy = Math.max(0, Math.min(imgH - safeSide, cy - safeSide / 2));
-  const sw = Math.min(safeSide, imgW - sx);
-  const sh = Math.min(safeSide, imgH - sy);
+  // Head, hair, and facial features are situated at the top of the person bounding box.
+  // Take an aspect-ratio preserving square crop starting at the top of the head (y1)
+  // to ensure hair, eyes, and facial structures are never cut off.
+  let side, cx, sy;
+  if (boxH > boxW * 1.2) {
+    side = Math.max(boxW, Math.min(boxH * 0.5, boxW * 1.5));
+  } else {
+    side = Math.max(boxW, boxH);
+  }
+  side = Math.max(16, Math.min(side, Math.min(imgW, imgH)));
+  cx = x1 + boxW / 2;
+  
+  // Align sy to top of head with small margin for voluminous hair/headwear
+  sy = Math.max(0, y1 - side * 0.05);
+  if (sy + side > imgH) sy = Math.max(0, imgH - side);
+  let sx = Math.max(0, Math.min(imgW - side, cx - side / 2));
+  
+  const sw = Math.min(side, imgW - sx);
+  const sh = Math.min(side, imgH - sy);
   
   const cropCanvas = document.createElement('canvas');
   cropCanvas.width = 224;

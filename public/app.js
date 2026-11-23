@@ -1,4 +1,4 @@
-import { letterbox, decodePersonOutput, rgbaToCHW, mergeDetailDetections, cropToTensor224 } from './detector.mjs?v=detail-v5';
+import { letterbox, decodePersonOutput, rgbaToCHW, mergeDetailDetections, cropToTensor224 } from './detector.mjs?v=detail-v7';
 
 const $ = id => document.getElementById(id);
 const imageInput = $('image-input');
@@ -173,25 +173,46 @@ async function detectAtSize(session,image,size,confidence,iou) {
 function paintDetections(image, boxes, canvas=$('result-canvas'), maximumSide=1800) {
   const scale = paintImage(canvas, image, maximumSide);
   const context = canvas.getContext('2d');
-  context.font = '600 15px sans-serif';
-  context.lineWidth = Math.min(4,Math.max(2, canvas.width / 400));
+  const isCrowded = boxes.length > 6;
+  const baseFontSize = isCrowded ? 12 : 14;
+  context.lineWidth = Math.min(3, Math.max(1.5, canvas.width / 500));
+  
   for (let index = 0; index < boxes.length; index++) {
     const box = boxes[index];
     const x = box.x1 * scale, y = box.y1 * scale;
     const w = (box.x2 - box.x1) * scale, h = (box.y2 - box.y1) * scale;
     const isMale = box.gender === 'Male';
-    const strokeColor = isMale ? '#38bdf8' : (box.gender === 'Female' ? '#f472b6' : '#80ecce');
-    const textColor = isMale ? '#082f49' : (box.gender === 'Female' ? '#4c0519' : '#082a25');
+    const isFemale = box.gender === 'Female';
+    const strokeColor = isMale ? '#38bdf8' : (isFemale ? '#f472b6' : '#80ecce');
+    const tintColor = isMale ? 'rgba(56, 189, 248, 0.08)' : (isFemale ? 'rgba(244, 114, 182, 0.08)' : 'rgba(128, 236, 206, 0.08)');
+    const textColor = isMale ? '#082f49' : (isFemale ? '#4c0519' : '#082a25');
+    
+    // Draw subtle tint fill and crisp bounding box
+    context.fillStyle = tintColor;
+    context.fillRect(x, y, w, h);
     context.strokeStyle = strokeColor;
     context.strokeRect(x, y, w, h);
-    const label = `${index + 1} · ${box.gender || 'Person'} ${(box.gender_confidence || box.confidence).toFixed(2)}`;
-    const labelWidth = context.measureText(label).width + 12;
+    
+    // Adaptive badge format: compact in dense crowds or small boxes to avoid occlusion
+    const symbol = isMale ? '♂' : (isFemale ? '♀' : '●');
+    let label;
+    if (w < 70 || isCrowded) {
+      label = `${symbol} ${index + 1}`;
+    } else {
+      const conf = (box.gender_confidence || box.confidence).toFixed(2);
+      label = `${index + 1} · ${symbol} ${box.gender || 'Person'} ${conf}`;
+    }
+    
+    context.font = `600 ${baseFontSize}px sans-serif`;
+    const labelWidth = context.measureText(label).width + 10;
+    const badgeHeight = baseFontSize + 7;
     const labelX = Math.max(0, Math.min(x, canvas.width - labelWidth));
-    const labelY = Math.max(0, y - 23);
+    const labelY = y >= badgeHeight ? y - badgeHeight : y;
+    
     context.fillStyle = strokeColor;
-    context.fillRect(labelX, labelY, labelWidth, 23);
+    context.fillRect(labelX, labelY, labelWidth, badgeHeight);
     context.fillStyle = textColor;
-    context.fillText(label, labelX + 6, labelY + 16);
+    context.fillText(label, labelX + 5, labelY + baseFontSize + 1);
   }
 }
 
@@ -257,7 +278,7 @@ $('run').addEventListener('click', async () => {
       female_count: femaleCount,
       gender_counts: { male: maleCount, female: femaleCount },
       gender_count_status: 'Automated neural gender classification from detected person crops',
-      app_version: 'gender-v4',
+      app_version: 'gender-v5',
       input_size: model.input_size,
       processing_seconds: seconds,
       filename: state.file.name,

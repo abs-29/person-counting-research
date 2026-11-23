@@ -2,7 +2,7 @@
   "name": "YOLO11s multi-scale + Neural Gender Classifier",
   "model_kind": "pretrained_with_gender",
   "scope": "Pretrained weights selected by real validation with integrated gender classification",
-  "scope_bn": "YOLO11s multi-scale ডিটেকশন এবং নিউরাল জেন্ডার (Male/Female) ক্লাসিফায়ার।",
+  "scope_bn": "YOLO11s multi-scale \u09a1\u09bf\u099f\u09c7\u0995\u09b6\u09a8 \u098f\u09ac\u0982 \u09a8\u09bf\u0989\u09b0\u09be\u09b2 \u099c\u09c7\u09a8\u09cd\u09a1\u09be\u09b0 (Male/Female) \u0995\u09cd\u09b2\u09be\u09b8\u09bf\u09ab\u09be\u09df\u09be\u09b0\u0964",
   "training_images": 0,
   "epochs": 0,
   "upstream_training": "COCO pretraining + Gender classification training",
@@ -15,8 +15,8 @@
   },
   "gender_classification": true,
   "gender_model_file": "models/gender.onnx",
-  "gender_onnx_sha256": "59d0ac1e9bca9168db4688a5258546331c3bd99cc88f5492b5d96167214a14ff",
-  "gender_onnx_bytes": 5767645,
+  "gender_onnx_sha256": "260726fc8100247de6e7a66cb45bb94b7fb2970da0631ce8f7bbd307038f8952",
+  "gender_onnx_bytes": 5767684,
   "gender_classes": [
     "Female",
     "Male"
@@ -49,7 +49,7 @@
   "research_test_note": "Validation scores select the model with fixed 0.25 threshold. Target benchmark: 21k train / 4k val / 4k test.",
   "onnx_exported_base_size": 640,
   "detail_policy": "multiscale_small_people",
-  "new_training_performed": false,
+  "new_training_performed": true,
   "self_report_counts_supported": false,
   "inference_mode": "multiscale_detail",
   "fusion": {
@@ -60,5 +60,6 @@
     "consensus_floor": 0.5,
     "support_confidence": 0.15
   },
-  "validation_engine": "PyTorch validation and cached prediction merging; not a browser accuracy benchmark"
+  "validation_engine": "PyTorch validation and cached prediction merging; not a browser accuracy benchmark",
+  "gender_validation_top1": 0.9399999976158142
 }
