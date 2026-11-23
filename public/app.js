@@ -1,4 +1,4 @@
-import { letterbox, decodePersonOutput, rgbaToCHW, mergeDetailDetections, cropToTensor224, softmax } from './detector.mjs';
+import { letterbox, decodePersonOutput, rgbaToCHW, mergeDetailDetections, cropToTensor224 } from './detector.mjs?v=detail-v5';
 
 const $ = id => document.getElementById(id);
 const imageInput = $('image-input');
@@ -227,15 +227,16 @@ $('run').addEventListener('click', async () => {
             const tensor = cropToTensor224(state.image, box.x1, box.y1, box.x2, box.y2);
             const outputs = await genderSession.run({ [genderSession.inputNames[0]]: tensor });
             tensor.dispose?.();
-            const logits = outputs[genderSession.outputNames[0]].data;
-            const probs = softmax([logits[0], logits[1]]); // [female_prob, male_prob]
+            const probs = outputs[genderSession.outputNames[0]].data;
             for (const val of Object.values(outputs)) val.dispose?.();
-            if (probs[1] >= probs[0]) {
-              box.gender = 'Male';
-              box.gender_confidence = probs[1];
-            } else {
+            const femaleProb = probs[0];
+            const maleProb = probs[1];
+            if (femaleProb > maleProb) {
               box.gender = 'Female';
-              box.gender_confidence = probs[0];
+              box.gender_confidence = femaleProb;
+            } else {
+              box.gender = 'Male';
+              box.gender_confidence = maleProb;
             }
           }
         }

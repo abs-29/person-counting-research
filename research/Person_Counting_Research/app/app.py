@@ -101,21 +101,34 @@ def infer(image, confidence, checkpoint, image_size=640, inference_policy=None):
     line_w = max(2, min(5, int(annotated.width / 350)))
 
     for box in boxes:
-        x1, y1, x2, y2 = int(box["x1"]), int(box["y1"]), int(box["x2"]), int(box["y2"])
-        crop_x1 = max(0, min(rgb.width - 1, x1))
-        crop_y1 = max(0, min(rgb.height - 1, y1))
-        crop_x2 = max(crop_x1 + 1, min(rgb.width, x2))
-        crop_y2 = max(crop_y1 + 1, min(rgb.height, y2))
+        x1, y1, x2, y2 = float(box["x1"]), float(box["y1"]), float(box["x2"]), float(box["y2"])
+        box_w = max(1.0, x2 - x1)
+        box_h = max(1.0, y2 - y1)
+        
+        # Anatomical upper-body/head crop: focus on head, face, and shoulders
+        if box_h > box_w * 1.2:
+            crop_h = box_h * 0.45
+            side = min(box_w, crop_h)
+            cx = x1 + box_w / 2
+            cy = y1 + crop_h / 2
+        else:
+            side = min(box_w, box_h)
+            cx = x1 + box_w / 2
+            cy = y1 + side / 2
+            
+        img_w, img_h = rgb.size
+        sx = max(0, min(img_w - side, cx - side / 2))
+        sy = max(0, min(img_h - side, cy - side / 2))
 
         gender = "Male"
         gender_conf = 0.50
-        if gender_model is not None and crop_x2 > crop_x1 and crop_y2 > crop_y1:
-            crop = rgb.crop((crop_x1, crop_y1, crop_x2, crop_y2))
+        if gender_model is not None and side > 2:
+            crop = rgb.crop((int(sx), int(sy), int(sx + side), int(sy + side)))
             try:
                 cls_out = gender_model.predict(crop, verbose=False)[0]
                 label = gender_model.names[cls_out.probs.top1]
                 gender_conf = float(cls_out.probs.top1conf)
-                gender = "Male" if label.lower() == "male" else "Female"
+                gender = "Female" if label.lower() == "female" else "Male"
             except Exception:
                 gender = "Male"
 

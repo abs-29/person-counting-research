@@ -82,17 +82,38 @@ export function mergeDetailDetections(base, detail, width, height, policy) {
   return kept.sort((a,b)=>b.confidence-a.confidence);
 }
 
-/** Prepares a 224x224 RGB tensor from a bounding box crop for gender classification */
+/** Prepares a 224x224 RGB tensor from an anatomical head/upper-body crop for gender classification */
 export function cropToTensor224(sourceImage, x1, y1, x2, y2) {
+  const boxW = Math.max(1, x2 - x1);
+  const boxH = Math.max(1, y2 - y1);
+  
+  // Head, face, and hair features are located in the upper portion of a detected person.
+  // Using an aspect-ratio-preserving square crop around the upper body prevents distortions.
+  let cropH, side, cx, cy;
+  if (boxH > boxW * 1.2) {
+    cropH = boxH * 0.45;
+    side = Math.min(boxW, cropH);
+    cx = x1 + boxW / 2;
+    cy = y1 + cropH / 2;
+  } else {
+    side = Math.min(boxW, boxH);
+    cx = x1 + boxW / 2;
+    cy = y1 + side / 2;
+  }
+  
+  const imgW = sourceImage.width;
+  const imgH = sourceImage.height;
+  const safeSide = Math.max(2, Math.min(side, Math.min(imgW, imgH)));
+  
+  const sx = Math.max(0, Math.min(imgW - safeSide, cx - safeSide / 2));
+  const sy = Math.max(0, Math.min(imgH - safeSide, cy - safeSide / 2));
+  const sw = Math.min(safeSide, imgW - sx);
+  const sh = Math.min(safeSide, imgH - sy);
+  
   const cropCanvas = document.createElement('canvas');
   cropCanvas.width = 224;
   cropCanvas.height = 224;
   const ctx = cropCanvas.getContext('2d', { willReadFrequently: true });
-  
-  const sx = Math.max(0, Math.round(x1));
-  const sy = Math.max(0, Math.round(y1));
-  const sw = Math.max(1, Math.round(x2 - x1));
-  const sh = Math.max(1, Math.round(y2 - y1));
   
   ctx.drawImage(sourceImage, sx, sy, sw, sh, 0, 0, 224, 224);
   const imgData = ctx.getImageData(0, 0, 224, 224).data;
