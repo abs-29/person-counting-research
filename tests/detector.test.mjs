@@ -40,15 +40,17 @@ test('many weak and duplicate candidates cannot inflate a fixed-policy count', (
 test('RGB is normalized into NCHW channel order', () => {
   assert.deepEqual([...rgbaToCHW(new Uint8Array([255, 0, 128, 255]), 1)], [1, 0, Math.fround(128 / 255)]);
 });
-test('detail merge removes unsupported weak boxes and adds a small distinct person once', () => {
-  const box=(x,y,w,h,confidence)=>({x1:x,y1:y,x2:x+w,y2:y+h,confidence});
-  const base=[box(10,10,50,100,0.9),box(200,200,20,20,0.3)];
-  const detail=[box(11,11,50,100,0.8),box(400,400,10,20,0.6),box(400,400,10,20,0.5),box(100,100,100,200,0.7)];
-  const policy={consensus_floor:0.5,support_confidence:0.15,detail_confidence:0.35,max_normalized_side:32,match_iou:0.5};
-  const result=mergeDetailDetections(base,detail,640,640,policy);
-  assert.equal(result.length,2);
-  assert.equal(result.some(b=>b.x1===200),false);
-  assert.equal(result.filter(b=>b.x1===400).length,1);
+test('detail merge preserves base detections and adds each distinct detail box once', () => {
+  const box = (x, y, w, h, confidence) => ({x1: x, y1: y, x2: x+w, y2: y+h, confidence});
+  const base = [box(10,10,50,100,0.9), box(200,200,20,20,0.25)];
+  const distinct = box(100,100,100,200,0.7);
+  const small = box(400,400,10,20,0.6);
+  const detail = [box(11,11,50,100,0.8), small, box(400,400,10,20,0.5),
+    distinct, box(450,450,10,20,0.34)];
+  const policy = {consensus_floor: 0.5, support_confidence: 0.15, detail_confidence: 0.35,
+    max_normalized_side: 32, match_iou: 0.5};
+  assert.deepEqual(mergeDetailDetections(base, detail, 640, 640, policy),
+    [base[0], distinct, small, base[1]]);
 });
 
 test('softmax converts logits to valid probability distribution summing to 1', () => {

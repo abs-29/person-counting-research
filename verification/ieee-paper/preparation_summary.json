@@ -1,0 +1,40 @@
+{
+  "status": "LABELS_RECOVERED_SPLITS_CREATED",
+  "metadata_sha256": "b87a94918cb2ff4d952cf1dfeca0b9cf6cd6fd204c2f8704645653be1163681a",
+  "metadata_checksum_source": "ranjaykrishna/visual_genome legacy dataset_infos.json; exact original archive checksum",
+  "visual7w_files_considered": 47300,
+  "visual7w_official_metadata_id_and_dimension_matches": 47300,
+  "source_eligible_before_deduplication": {
+    "val2017": 4773,
+    "visual7w_images": 22141
+  },
+  "exclusions": {
+    "person_crowd_exact_count_unknown": 1332,
+    "official_metadata_has_no_coco_id": 23631,
+    "coco_aspect_ratio_mismatch_possible_crop": 423
+  },
+  "duplicate_aliases_removed": 965,
+  "unique_labeled_images": 25949,
+  "splits": {
+    "train": 21184,
+    "validation": 2383,
+    "test": 2382
+  },
+  "person_positive_images": {
+    "train": 11227,
+    "validation": 1230,
+    "test": 1231
+  },
+  "split_hashes": {
+    "train": "6f1df828ab77a53def8d79116a7a9639b57bae759b7ad35169e0eff7a79a11eb",
+    "validation": "3384464358765d52d33b71663f5c96fff54f1e6fd98937d41bbd8f043b45db83",
+    "test": "03aeec50852261a0d452720f3ba147f429002fdb60c62e4a66ef85e01b36ee8c"
+  },
+  "coco2014_crosschecked": true,
+  "mixed_source_duplicate_groups_assigned_to_training": 3,
+  "split_policy": "All original COCO train2017 members stay in training. Only original val2017 goes to validation/test, split by duplicate groups and count bins. Ratio follows source split to avoid COCO-pretraining training-image contamination in test.",
+  "remaining_limitations": "Official benchmark labels, no exhaustive independent human reannotation. VG/VLM pretraining may include all images; do not claim universally unseen pretraining data. Pixel hashes verify local stability, not remote-original identity (no official image checksums supplied).",
+  "local_images_only": true,
+  "pseudo_labels_used": false,
+  "coco2014_selected_images_agree": 25949
+}

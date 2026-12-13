@@ -1,0 +1,53 @@
+{
+  "status": "COMPLETED",
+  "split": "test",
+  "images": 2382,
+  "exact_match_accuracy": 0.7682619647355163,
+  "mae": 0.46977329974811083,
+  "rmse": 1.2575548356105948,
+  "signed_bias": -0.20612930310663308,
+  "precision_at_count_conf_and_iou_0_5": 0.8146002317497103,
+  "recall_at_count_conf_and_iou_0_5": 0.7131625665736748,
+  "tp": 2812,
+  "fp": 640,
+  "fn": 1131,
+  "ultralytics_precision_best_f1": 0.8380116297675481,
+  "ultralytics_recall_best_f1": 0.6981993406036013,
+  "map50": 0.7942931197889835,
+  "map50_95": 0.5701349385641369,
+  "speed_ms_per_image": {
+    "preprocess": 2.0062555415170915,
+    "inference": 116.49266607888057,
+    "loss": 0.0003553735924881549,
+    "postprocess": 3.1583170443737103
+  },
+  "total_wall_seconds": 338.9089623000182,
+  "count_confidence": 0.25,
+  "person_json_category_id": 1,
+  "nms_iou": 0.7,
+  "weights_sha256": "0ebbc80d4a7680d14987a577cd21342b65ecfd94632bd9a8da63ae6417644ee1",
+  "manifest_sha256": "03aeec50852261a0d452720f3ba147f429002fdb60c62e4a66ef85e01b36ee8c",
+  "generalization_limit": "Held out from OUR fine-tuning. Original COCO val2017 may have influenced published weights/model development; generic VLM pretraining overlap is unknown.",
+  "by_count_bin": {
+    "0": {
+      "images": 1151,
+      "mae": 0.028670721112076455,
+      "exact_match_accuracy": 0.9774109470026064
+    },
+    "1": {
+      "images": 522,
+      "mae": 0.19731800766283525,
+      "exact_match_accuracy": 0.8199233716475096
+    },
+    "2-5": {
+      "images": 485,
+      "mae": 0.7690721649484537,
+      "exact_match_accuracy": 0.51340206185567
+    },
+    "6+": {
+      "images": 224,
+      "mae": 2.7232142857142856,
+      "exact_match_accuracy": 0.125
+    }
+  }
+}

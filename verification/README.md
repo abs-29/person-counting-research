@@ -12,7 +12,8 @@ claimed for the multi-scale update.
 | deployment-onnx-comparison.json | Real native ONNX inference at both sizes on all 2,383 validation images, followed by matched-box analysis | OpenCV/PIL/native CPU can differ from canvas/WASM |
 | browser-detail-evaluation.json | Actual browser inference, old and new policies, on 32 predefined difficult validation photos | Small diagnostic subset; mixed results; not representative accuracy |
 | crop-pilot.json | Real full-image plus overlapping-crop experiment on 128 stratified validation photos | Exploratory; this crop pipeline was not deployed |
-| fusion-parity.json | Python and JavaScript merge counts compared on all 2,383 pairs of saved detections | Merge parity only, not raw browser model parity |
+| fusion-parity.json | Historical Python and JavaScript merge counts on 2,383 pairs of saved detections | Applies to the archived merge rule |
+| ieee-paper/fusion_replay.json | Current JavaScript merge replayed on the same saved native ONNX detections | Measures merge behavior with fixed inputs |
 | browser.json | Real positive/negative inference, downloads, mobile layout, repeatability, Zoom and self-report import/reset | Functional checks, not an accuracy benchmark |
 | gradio.json | Real localhost API inference using the recorded checkpoint | Two functional examples only |
 | resource-check.json | Current PyTorch CUDA availability check | Describes this execution environment |
@@ -20,7 +21,9 @@ claimed for the multi-scale update.
 
 The self-report UI test uses explicitly synthetic records on a generated blank
 image. It checks software behavior; it supplies no real gender labels and no
-gender-classification accuracy. The app does not infer gender from appearance.
+gender-classification accuracy. This check predates the appearance classifier.
+The IEEE paper evidence includes the classifier training log. Its validation
+accuracy measures agreement with GenderClassify labels.
 
 Fusion mAP was not recomputed. Do not copy a single-scale model's AP values into
 the fusion results. Historical final-test results stay in the research report;

@@ -15,12 +15,12 @@ App এখন একই ছবি 640 ও 1024 pixels-এ মাল্টি-স
 2. **Fixed Threshold (০.২৫) এবং কোনো স্লাইডার না রাখার বৈজ্ঞানিক কারণ:**
    - **থ্রেশহোল্ড কম রাখলে কী হতো?** মডেল প্রতি ছবিতে হাজার হাজার সম্ভাব্য বক্স দেয়। থ্রেশহোল্ড খুব কম (যেমন ০.০৫) করলে ব্যাকগ্রাউন্ডের নয়েজ, কাপড়ের ভাঁজ, ছায়া ও চেয়ার-টেবিল সবকিছুকে মানুষ মনে করে কাউন্ট আকাশচুম্বী (১০০-২০০ জন) হয়ে যেত।
    - **থ্রেশহোল্ড বেশি বাড়ালে কী হতো?** থ্রেশহোল্ড খুব বেশি (যেমন ০.৭০) করলে দূরে থাকা ছোট মানুষ বা আংশিক আড়াল হওয়া মানুষগুলো ফিল্টার হয়ে বাদ পড়ে যেত এবং কাউন্ট শূন্য হয়ে যেত।
-   - **কেন স্লাইডার রাখা অনুচিত?** প্রতি ছবির জন্য ব্যবহারকারীকে যদি স্লাইডার টেনে টিউন করতে হয়, তবে সেটা স্বয়ংক্রিয় এআই সিস্টেম থাকে না। আমরা ২,৩৮৩টি ভ্যালিডেশন ছবি দিয়ে গবেষণা করে পেয়েছি যে **Fixed Threshold = 0.25** এবং **NMS IoU = 0.70** ব্যবহার করলে সবচেয়ে কম MAE (0.355) ও সর্বোচ্চ একুরেসি (78.72%) পাওয়া যায়। এটি ইউনিভার্সাল ও স্থায়ী।
+   - **কেন স্লাইডার রাখা অনুচিত?** প্রতি ছবির জন্য ব্যবহারকারীকে যদি স্লাইডার টেনে টিউন করতে হয়, তবে সেটা স্বয়ংক্রিয় এআই সিস্টেম থাকে না। আমরা ২,৩৮৩টি ভ্যালিডেশন ছবি দিয়ে গবেষণা করে পেয়েছি যে **Fixed Threshold = 0.25** এবং **NMS IoU = 0.70** ব্যবহার করলে সবচেয়ে কম MAE (0.355) ও সর্বোচ্চ একুরেসি (78.72%) পাওয়া যায়। এই ফলাফল archived PyTorch merge-এর। বর্তমান browser merge-এর জন্য নিচে ONNX replay দেওয়া আছে।
 
 3. **টার্গেট ডেটাসেট স্প্লিট (২১k Train, ৪k Val, ৪k Test = ২৯k Total):**
    - **Training Set (21k):** ২১,১৮৪টি ইমেজ দিয়ে মডেল ফিচার ও অবজেক্ট প্যাটার্ন শেখে।
    - **Validation Set (4k):** ৪,০০০ ইমেজের টার্গেট পুল (যার ২,৩৮৩টি ইতিমধ্যে কঠোরভাবে যাচাইকৃত) দিয়ে মডেল নির্বাচন ও ফিক্সড থ্রেশহোল্ড টিউন করা হয়েছে।
-   - **Test Set (4k):** ৪,০০০ ইমেজের স্বাধীন টেস্ট সেট যা মডেল মূল্যায়নে ব্যবহৃত হয়।
+   - **Test Set (4k target):** মডেল মূল্যায়নে বর্তমানে ২,৩৮২টি যাচাইকৃত held-out ইমেজ আছে।
 
 4. **২য় বর্ষের সিএসই শিক্ষার্থীর উপযোগী সহজ রিসার্চ রিপোর্ট:**
    - জটিল একাডেমিক মারপ্যাঁচ বাদ দিয়ে সহজ ও সাবলীল ভাষায় সমস্ত থিওরি (অবজেক্ট ডিটেকশন, থ্রেশহোল্ড, এনএমএস, জেন্ডার ক্লাসিফিকেশন, এমএই, আরএমএসই) ব্যাখ্যা করে রিপোর্ট তৈরি করা হয়েছে।
@@ -35,13 +35,19 @@ App এখন একই ছবি 640 ও 1024 pixels-এ মাল্টি-স
 | One-epoch fine-tuned YOLO11n pilot | 0.50 | 65.97% | 0.7230 | 1.6916 | — |
 | Pretrained YOLO11s | 0.25 | 77.76% | 0.3798 | 1.0431 | — |
 | YOLO11s 1024 | 0.35 | 76.96% | 0.3903 | 1.0485 | — |
-| **YOLO11s Multi-Scale + Gender** | **0.25 base** | **78.72%** | **0.3550** | **0.9773** | **সক্রিয় (Male/Female)** |
+| YOLO11s multi-scale, archived PyTorch merge | 0.25 base | 78.72% | 0.3550 | 0.9773 | — |
+
+বর্তমান browser merge একই saved native ONNX detections-এ replay করলে ২,৩৮৩ ছবিতে exact match **76.71%** ও MAE **0.391**। Single-scale MAE ছিল **0.397**। ছয় বা বেশি মানুষ আছে এমন ২২৫ ছবিতে MAE **1.942** থেকে **1.724** হয়েছে। এই replay-তে browser imaging বা WASM inference পুনরায় চালানো হয়নি। [Replay ফলাফল](verification/ieee-paper/fusion_replay.json)
 
 ## সহজ রিসার্চ রিপোর্ট পড়ুন
 
 - [সহজ Research Report PDF](report/research_report_simple.pdf)
 - [সহজ Research Report DOCX (Editable)](report/research_report_simple.docx)
 - [সহজ Research Report Markdown](report/research_report_simple.md)
+
+- [IEEE paper draft (PDF)](report/ieee/PersonCount_IEEE_Paper_Draft.pdf) · [Editable DOCX](report/ieee/PersonCount_IEEE_Paper_Draft.docx)
+- [Project proposal (PDF)](report/proposal/PersonCount_Project_Proposal.pdf) · [Editable DOCX](report/proposal/PersonCount_Project_Proposal.docx)
+- [Literature review, report builders ও পরীক্ষার প্রমাণ](report/README.md)
 
 ## Training ২১k এবং validation ও test ৪k
 
@@ -110,7 +116,7 @@ npm run test:browser
 
 Local preview অন্য terminal-এ চালু রাখতে হবে। `PERSON_COUNTING_DATASET`-এ existing local validation image folder দিন; test uses `coco_000000000785.jpg` and `coco_000000000285.jpg`। কোনো dataset photo repository-তে নেই। নিজের Chrome ব্যবহার করলে `CHROME_PATH` দেওয়া যায়। Test signed-in browser profile ব্যবহার করে না।
 
-[`verification/browser.json`](verification/browser.json)-এ actual browser check আছে: ১-person ও zero-person example, JSON/count consistency, mobile layout, slider absent, reload-এর পর একই count, Zoom এবং synthetic self-report import/reset। Synthetic records software verification-এর জন্য, কোনো real gender labels বা gender accuracy নয়। [`fusion-parity.json`](verification/fusion-parity.json)-এ 2,383 ছবির saved real boxes-এ Python ও JS merge-এর একই count হওয়ার পরীক্ষা আছে; এটি raw browser inference accuracy নয়।
+[`verification/browser.json`](verification/browser.json)-এ actual browser check আছে: ১-person ও zero-person example, JSON/count consistency, mobile layout, slider absent, reload-এর পর একই count, Zoom এবং synthetic self-report import/reset। Synthetic records software verification-এর জন্য, কোনো real gender labels বা gender accuracy নয়। [`fusion-parity.json`](verification/fusion-parity.json)-এ 2,383 ছবির saved real boxes-এ Python ও JS merge-এর একই count হওয়ার ঐতিহাসিক পরীক্ষা আছে। সেটি আগের merge rule ব্যবহার করেছে।
 
 ## Research reproducibility
 

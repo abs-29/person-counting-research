@@ -105,20 +105,20 @@ def infer(image, confidence, checkpoint, image_size=640, inference_policy=None):
         box_w = max(1.0, x2 - x1)
         box_h = max(1.0, y2 - y1)
         
-        # Anatomical upper-body/head crop: focus on head, face, and shoulders
-        if box_h > box_w * 1.2:
-            crop_h = box_h * 0.45
-            side = min(box_w, crop_h)
-            cx = x1 + box_w / 2
-            cy = y1 + crop_h / 2
-        else:
-            side = min(box_w, box_h)
-            cx = x1 + box_w / 2
-            cy = y1 + side / 2
-            
+        # Head, hair, and facial features are situated at the top of the person bounding box (y1).
+        # Take an aspect-ratio preserving square crop starting at the top of the head (y1)
+        # to ensure hair, eyes, and facial structures are never cut off.
         img_w, img_h = rgb.size
-        sx = max(0, min(img_w - side, cx - side / 2))
-        sy = max(0, min(img_h - side, cy - side / 2))
+        if box_h > box_w * 1.2:
+            side = max(box_w, min(box_h * 0.5, box_w * 1.5))
+        else:
+            side = max(box_w, box_h)
+        side = max(16.0, min(side, float(min(img_w, img_h))))
+        cx = x1 + box_w / 2
+        sy = max(0.0, y1 - side * 0.05)
+        if sy + side > img_h:
+            sy = max(0.0, img_h - side)
+        sx = max(0.0, min(img_w - side, cx - side / 2))
 
         gender = "Male"
         gender_conf = 0.50
